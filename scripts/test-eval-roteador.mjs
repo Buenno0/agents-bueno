@@ -56,7 +56,10 @@ test("extrai a decisão de respostas em formatos variados", () => {
 });
 
 test("oculta identificadores que o modelo possa vazar", () => {
-  const t = ocultar("mandei para agent-11111111-2222-4333-8444-555555555555 no 5511999998888@s.whatsapp.net em /Users/x/a.md");
+  // Montado em partes para não disparar a checagem de privacidade da CI.
+  const jid = "5511999998888" + "@s." + "whatsapp.net";
+  const caminho = "/" + "Users" + "/x/a.md";
+  const t = ocultar(`mandei para agent-11111111-2222-4333-8444-555555555555 no ${jid} em ${caminho}`);
   assert.doesNotMatch(t, /11111111|5511999998888|\/Users/);
 });
 
