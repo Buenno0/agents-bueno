@@ -38,6 +38,9 @@ jobs:
       - name: Isolamento e sessão do Comandante
         run: node --test scripts/test-security.mjs
 
+      - name: Avaliação do roteador (casos e corretor, sem IA)
+        run: node --test scripts/test-eval-roteador.mjs
+
       - name: prototype/index.html está em dia com office-design/
         run: |
           node office-design/build-prototype.mjs
